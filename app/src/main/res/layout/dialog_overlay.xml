@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/frameLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:alpha="0.7"
+    android:background="#000000">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/congratulations"
+        android:textSize="@dimen/_25ssp"
+        android:letterSpacing="-0.03"
+        android:fontFamily="@font/cocogoose_classic_black"
+        android:textColor="@android:color/white"
+        android:layout_gravity="center"/>
+
+</FrameLayout>

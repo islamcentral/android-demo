@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_screen"
+        android:padding="@dimen/_8sdp">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivArrowLeft"
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:scaleType="fitXY"
+            android:src="@drawable/arrow_left"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivRacket"
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="@dimen/_130sdp"
+            android:background="@drawable/ball_box"
+            android:scaleType="centerInside"
+            app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivBAll"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_70sdp"
+            android:layout_marginTop="@dimen/_180sdp"
+            android:layout_marginEnd="@dimen/_90sdp"
+            android:background="@drawable/ball_image"
+            android:scaleType="centerInside"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <include
+            android:id="@+id/bottomBar"
+            layout="@layout/layout_bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toEndOf="@+id/ivArrowLeft"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <pl.droidsonroids.gif.GifImageView
+                android:id="@+id/ivBuy"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:gravity="center"
+                android:src="@drawable/gif_add" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtBuy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/ivBuy"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_27sdp"
+                android:fontFamily="@font/cocogoose_classic_bold"
+                android:gravity="center"
+                android:letterSpacing="-0.03"
+                android:text="Buy"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_5ssp" />
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="@dimen/_180sdp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_25sdp"
+                android:layout_toRightOf="@+id/ivBuy"
+                android:gravity="start"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="start"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLogo"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_15sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerHorizontal="true"
+                        android:layout_centerVertical="true"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/dunlop"
+                        android:tint="@color/white" />
+
+
+                </RelativeLayout>
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtBall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/cocogoose_classic_medium"
+                    android:gravity="start"
+                    android:letterSpacing="-0.03"
+                    android:text="ATP Tour "
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_9ssp" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:fontFamily="@font/cocogoose_classic_regular"
+                            android:gravity="start"
+                            android:letterSpacing="-0.03"
+                            android:text="Description"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_7ssp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtDescription"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:fontFamily="@font/cocogoose_classic_regular"
+                            android:gravity="start"
+                            android:letterSpacing="-0.03"
+                            android:paddingEnd="@dimen/_50sdp"
+                            android:text="Official ball of the Australian Open. The first Grand Slam tournament of the year uses this high-performance tennis ball. HD Core and HD PRO Cloth make it easier to play with this ball on all surfaces."
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_5ssp" />
+                    </LinearLayout>
+
+                </ScrollView>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:fontFamily="@font/cocogoose_classic_regular"
+                    android:gravity="start"
+                    android:letterSpacing="-0.03"
+                    android:text="Select one:"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_7ssp" />
+
+
+                <RadioGroup
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/chb"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="@color/white"
+                        android:checked="true"
+                        android:fontFamily="@font/cocogoose_classic_regular"
+                        android:letterSpacing="-0.03"
+                        android:padding="@dimen/_5sdp"
+                        android:text="ATP Extra Duty"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_6ssp" />
+
+                    <RadioButton
+                        android:id="@+id/chb1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="@color/white"
+                        android:checked="true"
+                        android:fontFamily="@font/cocogoose_classic_regular"
+                        android:letterSpacing="-0.03"
+                        android:padding="@dimen/_5sdp"
+                        android:text="ATP Regular Duty"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_6ssp" />
+                </RadioGroup>
+
+                <LinearLayout
+                    android:id="@+id/llHour"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/btnMinus"
+                        android:layout_width="@dimen/_12sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        android:layout_gravity="center"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        android:background="@drawable/icon_minus"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:id="@+id/tvHour"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/cocogoosepro_semibold"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:text="1"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/_10ssp" />
+
+                    <ImageView
+                        android:id="@+id/btnPlus"
+                        android:layout_width="@dimen/_12sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:background="@drawable/icon_plus"
+                        android:gravity="center" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mbAddCart"
+                    style="@style/ButtonStyle"
+                    android:layout_width="@dimen/_150sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/add_to_cart"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:letterSpacing="-0.03"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mbCheckout"
+                    style="@style/ButtonStyle"
+                    android:layout_width="@dimen/_150sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:text="@string/checkout"
+                    android:letterSpacing="-0.03"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mbContinue"
+                    style="@style/ButtonStyle"
+                    android:layout_width="@dimen/_150sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:text="@string/continue_shopping"
+                    android:letterSpacing="-0.03"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </RelativeLayout>
+
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivArrowRight"
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:scaleType="fitXY"
+            android:src="@drawable/arrow_right"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

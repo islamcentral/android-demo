@@ -1,0 +1,83 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:background="@drawable/bg_dialog"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        android:orientation="vertical"
+        android:padding="@dimen/_8sdp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/cocogoose_classic_regular"
+            android:text="@string/applied"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/_8ssp" />
+
+        <!-- Coupon Code -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/cocogoose_classic_medium"
+            android:text="@string/welcometogoraqt"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/_10ssp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/cocogoose_classic_medium"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_6sdp"
+        android:text="@string/enjoy_20_off_on_this"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/_5ssp"
+        android:textStyle="bold" />
+
+    <!-- Subtext -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_6sdp"
+        android:text="@string/keep_shopping_with_goraqt_to_save_with_every_order"
+        android:textColor="@android:color/darker_gray"
+        android:textSize="@dimen/_7ssp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:background="@android:color/darker_gray" />
+
+    <!-- Okay Button -->
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/btnOkay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/cocogoose_classic_medium"
+        android:paddingHorizontal="@dimen/_20sdp"
+        android:paddingVertical="@dimen/_3sdp"
+        android:text="Okay"
+        android:backgroundTint="@color/white"
+        android:textAllCaps="false"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/_12ssp"
+        app:cornerRadius="@dimen/_15sdp" />
+</LinearLayout>

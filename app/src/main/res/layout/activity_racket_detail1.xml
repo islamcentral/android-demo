@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/main_background_grey">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_margin="@dimen/_8sdp"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivArrowLeft"
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:scaleType="fitXY"
+            android:src="@drawable/arrow_left"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="@dimen/_5sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ivArrowRight"
+            app:layout_constraintStart_toEndOf="@+id/ivArrowLeft"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:clipToPadding="false"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:listitem="@layout/item_racket_images" />
+
+            <pl.droidsonroids.gif.GifImageView
+                android:id="@+id/ivAdd"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:onClick="onClick"
+                android:visibility="invisible"
+                android:src="@drawable/gif_add"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvTitleAdd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:fontFamily="@font/cocogoose_classic_medium"
+                android:gravity="center"
+                android:text="@string/try_or_buy"
+                android:visibility="invisible"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/_6ssp"
+                app:layout_constraintEnd_toEndOf="@id/ivAdd"
+                app:layout_constraintStart_toStartOf="@id/ivAdd"
+                app:layout_constraintTop_toBottomOf="@id/ivAdd" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layoutDetails"
+                android:layout_width="@dimen/_160sdp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_40sdp"
+                android:orientation="vertical"
+                app:layout_constraintStart_toEndOf="@+id/ivAdd"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivRacketType"
+                    android:layout_width="@dimen/_80sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:src="@drawable/dunlop"
+                    android:tint="@color/white"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/racketTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/cocogoose_classic_medium"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_9ssp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ivRacketType" />
+
+
+                <!--  <androidx.recyclerview.widget.RecyclerView
+                      android:id="@+id/recyclerViewColor"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:clipToPadding="false"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@+id/tvColorTitle"
+                      tools:listitem="@layout/item_color_images" />-->
+
+                <TextView
+                    android:id="@+id/tvSize"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/cocogoose_classic_medium"
+                    android:text="@string/size"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_9ssp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/racketTitle" />
+
+
+                <View
+                    android:id="@+id/view1"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:background="@color/white"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSize" />
+
+                <TextView
+                    android:id="@+id/tvDescriptionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/cocogoose_classic_medium"
+                    android:text="@string/description"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_9ssp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view1" />
+
+                <TextView
+                    android:id="@+id/tvDescription"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/cocogoose_classic_regular"
+                    android:text="@string/take_control_of_your_game_with_the_precision_of_the_cx_200_packing_extra_power_and_spin_this_racket_is_fast_and_manoeuvrable_ideal_for_advanced_and_intermediate_players"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_6ssp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDescriptionTitle" />
+
+                <TextView
+                    android:id="@+id/tvChooseGripTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/cocogoose_classic_medium"
+                    android:text="@string/choose_grip_size"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_7ssp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDescription" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewSize"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvChooseGripTitle"
+                    tools:listitem="@layout/item_sizes" />
+
+                <TextView
+                    android:id="@+id/tvHelpMeChoose"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:drawableStart="@drawable/ic_hand_white"
+                    android:drawablePadding="@dimen/_5sdp"
+                    android:fontFamily="@font/cocogoose_classic_regular"
+                    android:text="@string/help_me_choose"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_7ssp"
+                    app:layout_constraintStart_toEndOf="@+id/recyclerViewSize"
+                    app:layout_constraintTop_toBottomOf="@+id/tvChooseGripTitle" />
+
+                <TextView
+                    android:id="@+id/tvColorTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:fontFamily="@font/cocogoose_classic_medium"
+                    android:text="@string/color"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_7ssp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/recyclerViewSize" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/colorView"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvColorTitle" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewColor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvColorTitle"
+                    tools:listitem="@layout/item_color_images" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mbTryNow"
+                    style="@style/ButtonStyle"
+                    android:layout_width="@dimen/_160sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_3ssp"
+                    android:layout_weight="1"
+                    android:onClick="onClick"
+                    android:textSize="@dimen/_13ssp"
+                    android:text="@string/try_it_now"
+                    app:layout_constraintStart_toEndOf="@+id/cvDetails"
+                    app:layout_constraintTop_toBottomOf="@+id/colorView" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mbReserve"
+                    style="@style/ButtonStyle"
+                    android:layout_width="@dimen/_160sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_3ssp"
+                    android:onClick="onClick"
+                    android:text="@string/reserve"
+                    android:textSize="@dimen/_13ssp"
+                    app:layout_constraintStart_toEndOf="@+id/cvDetails"
+                    app:layout_constraintTop_toBottomOf="@+id/mbTryNow" />
+
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mbPurchase"
+                    style="@style/ButtonStyle"
+                    android:layout_width="@dimen/_160sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_3ssp"
+                    android:onClick="onClick"
+                    android:textSize="@dimen/_13ssp"
+                    android:text="@string/purchase"
+                    app:layout_constraintStart_toEndOf="@+id/cvDetails"
+                    app:layout_constraintTop_toBottomOf="@+id/mbReserve" />
+
+                <View
+                    android:id="@+id/view2"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:background="@color/white"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDescription" />
+
+                <TextView
+                    android:id="@+id/tvSpecification"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/cocogoose_classic_regular"
+                    android:letterSpacing="-0.03"
+                    android:text="@string/specifications"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_10ssp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view2" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@color/white"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSpecification" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivRacket"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/_55sdp"
+                android:scaleType="centerInside"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/layoutDetails"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/bottomBar"
+            layout="@layout/layout_bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_8sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivArrowRight"
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_14sdp"
+            android:scaleType="fitXY"
+            android:src="@drawable/arrow_right"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
