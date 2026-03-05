@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="itemClickListener"
+            type="com.goraqt.interfaces.OnItemClickListener" />
+
+        <variable
+            name="item"
+            type="com.goraqt.models.EquipmentModel" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_3sdp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/containerMain"
+            style="@style/ButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:paddingStart="@dimen/_10sdp"
+            android:gravity="start|center_vertical"
+            android:textAlignment="textStart"
+            android:layout_gravity="center"
+            android:onClick="@{(view) -> itemClickListener.onItemClick(view, item)}"
+            android:text="@{item.name}"
+            android:insetBottom="0dp"
+            android:insetTop="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

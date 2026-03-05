@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_screen">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <include
+                android:id="@+id/toolBar"
+                layout="@layout/layout_toolbar_grey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_8sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_80sdp"
+                android:orientation="horizontal"
+                android:scrollbars="none"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_80sdp"
+                    android:layout_gravity="start"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbRent"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_160sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:paddingHorizontal="@dimen/_9sdp"
+                        android:letterSpacing="-0.02"
+                        android:layout_marginHorizontal="@dimen/_6sdp"
+                        android:text="@string/rent_demo_or_buy" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbScan"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_160sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:lineHeight="@dimen/_20sdp"
+                        android:letterSpacing="-0.02"
+                        android:paddingHorizontal="@dimen/_9sdp"
+                        android:layout_marginHorizontal="@dimen/_6sdp"
+                        android:text="@string/scan_for_reserved_equipment_or_to_return_it" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbPick"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_160sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:layout_marginHorizontal="@dimen/_6sdp"
+                        android:paddingHorizontal="@dimen/_9sdp"
+                        android:letterSpacing="-0.02"
+                        android:text="@string/pick_up_drop_off_equipment_for_service" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbMaintance"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_160sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:lineHeight="@dimen/_20sdp"
+                        android:letterSpacing="-0.02"
+                        android:paddingHorizontal="@dimen/_9sdp"
+                        android:layout_marginHorizontal="@dimen/_6sdp"
+                        android:text="@string/request_equipment_maintenance" />
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+            </HorizontalScrollView>
+
+
+            <include
+                android:id="@+id/bottomBar"
+                layout="@layout/layout_bottom_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_8sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+
+            <!--   <com.google.android.material.button.MaterialButton
+                   android:id="@+id/userApp"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:onClick="onClick"
+                   android:text="@string/user_app"
+                   android:textAllCaps="false"
+                   android:textColor="@color/colorAccent"
+                   app:cornerRadius="@dimen/_25sdp"
+                   app:layout_constraintBottom_toBottomOf="parent"
+                   app:layout_constraintEnd_toStartOf="@+id/kioskApp"
+                   app:layout_constraintStart_toStartOf="parent"
+                   app:layout_constraintTop_toTopOf="parent" />
+
+               <com.google.android.material.button.MaterialButton
+                   android:id="@+id/kioskApp"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:text="@string/kiosk_app"
+                   android:textAllCaps="false"
+                   android:textColor="@color/colorAccent"
+                   app:cornerRadius="@dimen/_25sdp"
+                   app:layout_constraintBottom_toBottomOf="parent"
+                   app:layout_constraintEnd_toStartOf="@+id/qrCode"
+                   app:layout_constraintStart_toEndOf="@+id/userApp"
+                   app:layout_constraintTop_toTopOf="parent" />
+
+               <com.google.android.material.button.MaterialButton
+                   android:id="@+id/qrCode"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:alpha="0.5"
+                   android:text="@string/qr_code"
+                   android:textAllCaps="false"
+                   android:textColor="@color/colorAccent"
+                   app:cornerRadius="@dimen/_25sdp"
+                   app:layout_constraintBottom_toBottomOf="parent"
+                   app:layout_constraintEnd_toStartOf="@+id/camera"
+                   app:layout_constraintStart_toEndOf="@+id/kioskApp"
+                   app:layout_constraintTop_toTopOf="parent" />
+
+               <com.google.android.material.button.MaterialButton
+                   android:id="@+id/camera"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:text="@string/camera"
+                   android:textAllCaps="false"
+                   android:textColor="@color/colorAccent"
+                   app:cornerRadius="@dimen/_25sdp"
+                   app:layout_constraintBottom_toBottomOf="parent"
+                   app:layout_constraintEnd_toEndOf="parent"
+                   app:layout_constraintStart_toEndOf="@+id/qrCode"
+                   app:layout_constraintTop_toTopOf="parent" />-->
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_screen"
+        android:padding="@dimen/_8sdp">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/consSelection"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:fontFamily="@font/cocogoose_classic_light"
+                android:gravity="center"
+                android:text="Racquet Selector"
+                android:textAllCaps="true"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/_8ssp"
+                app:layout_constraintBottom_toTopOf="@+id/txtDescription"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtDescription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:fontFamily="@font/cocogoose_classic_light"
+                android:gravity="center"
+                android:letterSpacing="-0.03"
+                android:text="Which best describes your ability level?"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_16ssp"
+                app:layout_constraintBottom_toTopOf="@+id/scrollView"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ScrollView
+                android:id="@+id/scrollView"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_80sdp"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_80sdp"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+
+                    <!--  <com.google.android.material.button.MaterialButton
+                          android:id="@+id/mbControl"
+                          android:layout_width="@dimen/_110sdp"
+                          android:layout_height="@dimen/_55sdp"
+                          android:layout_marginHorizontal="@dimen/_10sdp"
+                          android:backgroundTint="@color/white"
+                          android:text="Control"
+                          android:textAllCaps="false"
+                          android:textColor="@color/colorAccent"
+                          android:textSize="@dimen/_10ssp"
+                          app:cornerRadius="@dimen/_100sdp"
+                          app:strokeColor="@color/colorPrimary"
+                          app:strokeWidth="@dimen/_2sdp" />
+
+                      <com.google.android.material.button.MaterialButton
+                          android:id="@+id/mbSpin"
+                          android:layout_width="@dimen/_110sdp"
+                          android:layout_height="@dimen/_55sdp"
+                          android:layout_marginHorizontal="@dimen/_10sdp"
+                          android:backgroundTint="@color/white"
+                          android:text="Spin"
+                          android:textAllCaps="false"
+                          android:textColor="@color/colorAccent"
+                          android:textSize="@dimen/_10ssp"
+                          app:cornerRadius="@dimen/_100sdp"
+                          app:strokeColor="@color/colorPrimary"
+                          app:strokeWidth="@dimen/_2sdp" />
+
+                      <com.google.android.material.button.MaterialButton
+                          android:id="@+id/mbPower"
+                          android:layout_width="@dimen/_110sdp"
+                          android:layout_height="@dimen/_55sdp"
+                          android:layout_marginHorizontal="@dimen/_10sdp"
+                          android:backgroundTint="@color/white"
+                          android:text="Power"
+                          android:textAllCaps="false"
+                          android:textColor="@color/colorAccent"
+                          android:textSize="@dimen/_10ssp"
+                          app:cornerRadius="@dimen/_100sdp"
+                          app:strokeColor="@color/colorPrimary"
+                          app:strokeWidth="@dimen/_2sdp" />
+
+                      <com.google.android.material.button.MaterialButton
+                          android:id="@+id/mbComfort"
+                          android:layout_width="@dimen/_110sdp"
+                          android:layout_height="@dimen/_55sdp"
+                          android:layout_marginHorizontal="@dimen/_10sdp"
+                          android:backgroundTint="@color/white"
+                          android:text="Comfort"
+                          android:textAllCaps="false"
+                          android:textColor="@color/colorAccent"
+                          android:textSize="@dimen/_10ssp"
+                          app:cornerRadius="@dimen/_100sdp"
+                          app:strokeColor="@color/colorPrimary"
+                          app:strokeWidth="@dimen/_2sdp" />
+  -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbGame"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_210sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:layout_marginHorizontal="@dimen/_10sdp"
+                        android:lineHeight="@dimen/_22sdp"
+                        android:text="@string/can_keep_a_rally_going_but_need_to_work_on_finer_points_of_game" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbPlayer"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_210sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:layout_marginHorizontal="@dimen/_10sdp"
+                        android:lineHeight="@dimen/_22sdp"
+                        android:text="@string/have_all_the_shots_and_play_competitively" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbFeel"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_173sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:layout_marginHorizontal="@dimen/_10sdp"
+                        android:text="@string/control_and_feel"
+                        android:lineHeight="@dimen/_18sdp"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mbSpin"
+                        style="@style/ButtonStyle"
+                        android:layout_width="@dimen/_173sdp"
+                        android:layout_height="@dimen/_57sdp"
+                        android:layout_marginHorizontal="@dimen/_10sdp"
+                        android:text="@string/power_and_spin"
+                        android:lineHeight="@dimen/_18sdp"
+                        android:visibility="gone" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+            </ScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--       <androidx.constraintlayout.widget.ConstraintLayout
+                   android:id="@+id/consFitnessLevel"
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:visibility="gone">
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtTitle1"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:gravity="center"
+                       android:text="Racquet Selector"
+                       android:textAllCaps="true"
+                       android:textColor="@color/colorPrimary"
+                       android:textSize="@dimen/_10ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/txtDescription1"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtDescription1"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:fontFamily="@font/cocogoose_classic_medium"
+                       android:gravity="center"
+                       android:text="Which best describes your fitness level?"
+                       android:textAllCaps="false"
+                       android:textColor="@color/white"
+                       android:textSize="@dimen/_12ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/scrollView1"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <ScrollView
+                       android:id="@+id/scrollView1"
+                       android:layout_width="match_parent"
+                       android:layout_height="@dimen/_80sdp"
+                       android:orientation="horizontal"
+                       app:layout_constraintBottom_toBottomOf="parent"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent"
+                       app:layout_constraintTop_toTopOf="parent">
+
+                       <androidx.appcompat.widget.LinearLayoutCompat
+                           android:layout_width="match_parent"
+                           android:layout_height="@dimen/_80sdp"
+                           android:layout_gravity="center"
+                           android:gravity="center"
+                           android:orientation="horizontal">
+
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbTreadmil"
+                               android:layout_width="@dimen/_160sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Slow and steady on the treadmill"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbWorkout"
+                               android:layout_width="@dimen/_160sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Workout warrior"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                       </androidx.appcompat.widget.LinearLayoutCompat>
+
+                   </ScrollView>
+               </androidx.constraintlayout.widget.ConstraintLayout>
+
+               <androidx.constraintlayout.widget.ConstraintLayout
+                   android:id="@+id/consRacquet"
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:visibility="gone">
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtTitle2"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:gravity="center"
+                       android:text="Racquet Selector"
+                       android:textAllCaps="true"
+                       android:textColor="@color/colorPrimary"
+                       android:textSize="@dimen/_10ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/txtDescription2"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtDescription2"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:fontFamily="@font/cocogoose_classic_medium"
+                       android:gravity="center"
+                       android:text="Which characteristics do you most want in a racquet?"
+                       android:textAllCaps="false"
+                       android:textColor="@color/white"
+                       android:textSize="@dimen/_12ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/scrollView2"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <ScrollView
+                       android:id="@+id/scrollView2"
+                       android:layout_width="match_parent"
+                       android:layout_height="@dimen/_80sdp"
+                       android:orientation="horizontal"
+                       app:layout_constraintBottom_toBottomOf="parent"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent"
+                       app:layout_constraintTop_toTopOf="parent">
+
+                       <androidx.appcompat.widget.LinearLayoutCompat
+                           android:layout_width="match_parent"
+                           android:layout_height="@dimen/_80sdp"
+                           android:layout_gravity="center"
+                           android:gravity="center"
+                           android:orientation="horizontal">
+
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbFriendly"
+                               android:layout_width="@dimen/_140sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Comfortable and arm-friendly"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbPower"
+                               android:layout_width="@dimen/_140sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Lots of power"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                       </androidx.appcompat.widget.LinearLayoutCompat>
+
+                   </ScrollView>
+               </androidx.constraintlayout.widget.ConstraintLayout>
+
+               <androidx.constraintlayout.widget.ConstraintLayout
+                   android:id="@+id/consAbility"
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:visibility="gone">
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtTitle3"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:gravity="center"
+                       android:text="Racquet Selector"
+                       android:textAllCaps="true"
+                       android:textColor="@color/colorPrimary"
+                       android:textSize="@dimen/_10ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/txtDescription3"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtDescription3"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:fontFamily="@font/cocogoose_classic_medium"
+                       android:gravity="center"
+                       android:text="Which best describes your ability level?"
+                       android:textAllCaps="false"
+                       android:textColor="@color/white"
+                       android:textSize="@dimen/_12ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/scrollView3"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <ScrollView
+                       android:id="@+id/scrollView3"
+                       android:layout_width="match_parent"
+                       android:layout_height="@dimen/_80sdp"
+                       android:orientation="horizontal"
+                       app:layout_constraintBottom_toBottomOf="parent"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent"
+                       app:layout_constraintTop_toTopOf="parent">
+
+                       <androidx.appcompat.widget.LinearLayoutCompat
+                           android:layout_width="match_parent"
+                           android:layout_height="@dimen/_80sdp"
+                           android:layout_gravity="center"
+                           android:gravity="center"
+                           android:orientation="horizontal">
+
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbGame"
+                               android:layout_width="@dimen/_170sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Can keep a rally going but need to work on finer points of game"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbPlayer"
+                               android:layout_width="@dimen/_170sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Have all the shots and play competitively"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                       </androidx.appcompat.widget.LinearLayoutCompat>
+
+                   </ScrollView>
+               </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+               <androidx.constraintlayout.widget.ConstraintLayout
+                   android:id="@+id/consCharacteristics"
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:visibility="gone">
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtTitle4"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:gravity="center"
+                       android:text="Racquet Selector"
+                       android:textAllCaps="true"
+                       android:textColor="@color/colorPrimary"
+                       android:textSize="@dimen/_10ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/txtDescription4"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <androidx.appcompat.widget.AppCompatTextView
+                       android:id="@+id/txtDescription4"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="start"
+                       android:fontFamily="@font/cocogoose_classic_medium"
+                       android:gravity="center"
+                       android:text="Which characteristics do you most want in a racquet?"
+                       android:textAllCaps="false"
+                       android:textColor="@color/white"
+                       android:textSize="@dimen/_12ssp"
+                       app:layout_constraintBottom_toTopOf="@+id/scrollView4"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent" />
+
+                   <ScrollView
+                       android:id="@+id/scrollView4"
+                       android:layout_width="match_parent"
+                       android:layout_height="@dimen/_80sdp"
+                       android:orientation="horizontal"
+                       app:layout_constraintBottom_toBottomOf="parent"
+                       app:layout_constraintEnd_toEndOf="parent"
+                       app:layout_constraintStart_toStartOf="parent"
+                       app:layout_constraintTop_toTopOf="parent">
+
+                       <androidx.appcompat.widget.LinearLayoutCompat
+                           android:layout_width="match_parent"
+                           android:layout_height="@dimen/_80sdp"
+                           android:layout_gravity="center"
+                           android:gravity="center"
+                           android:orientation="horizontal">
+
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbFeel"
+                               android:layout_width="@dimen/_170sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Control and feel"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                           <com.google.android.material.button.MaterialButton
+                               android:id="@+id/mbSpin"
+                               android:layout_width="@dimen/_170sdp"
+                               android:layout_height="@dimen/_55sdp"
+                               android:layout_marginHorizontal="@dimen/_10sdp"
+                               android:backgroundTint="@color/white"
+                               android:text="Power and spin"
+                               android:textAllCaps="false"
+                               android:textColor="@color/colorAccent"
+                               android:textSize="@dimen/_10ssp"
+                               app:cornerRadius="@dimen/_100sdp"
+                               app:strokeColor="@color/colorPrimary"
+                               app:strokeWidth="@dimen/_2sdp" />
+
+                       </androidx.appcompat.widget.LinearLayoutCompat>
+
+                   </ScrollView>
+               </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+        <include
+            android:id="@+id/bottomBar"
+            layout="@layout/layout_bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

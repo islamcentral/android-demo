@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black"
+        android:padding="@dimen/_8sdp">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="@dimen/_178sdp"
+            android:layout_height="@dimen/_56sdp"
+            android:adjustViewBounds="true"
+            android:background="@drawable/splash_logo"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="@dimen/_60sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/cocogoose_classic_regular"
+            android:letterSpacing="-0.015"
+            android:text="@string/the_fastest_way_to_play"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_22ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mbKiosk"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_13sdp"
+                android:layout_gravity="center"
+                android:layout_marginEnd="@dimen/_17sdp"
+                android:fontFamily="@font/cocogoose_classic_medium"
+                android:gravity="center"
+                android:letterSpacing="-0.03"
+                android:lineHeight="@dimen/_8sdp"
+                android:text="@string/kiosk_demo"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_7ssp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="@dimen/_7sdp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:rippleColor="@color/colorPrimary"
+                app:strokeColor="@color/white"
+                app:strokeWidth="@dimen/_1sdp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mbApp"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_13sdp"
+                android:layout_gravity="center"
+                android:fontFamily="@font/cocogoose_classic_medium"
+                android:gravity="center"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:letterSpacing="-0.03"
+                android:lineHeight="@dimen/_8sdp"
+                android:text="@string/app_demo"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_7ssp"
+                android:visibility="visible"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="@dimen/_7sdp"
+                app:rippleColor="@color/colorPrimary"
+                app:strokeColor="@color/white"
+                app:strokeWidth="@dimen/_1sdp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

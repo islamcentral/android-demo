@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.goraqt">
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.camera.front"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:requestLegacyExternalStorage="true"
+        android:requestRawExternalStorageAccess="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        tools:replace="android:allowBackup">
+        <activity
+            android:name=".ui.activities.VideoPlayerActivity"
+            android:launchMode="singleTask"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.rackets.RacketDetail1Activity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.padel.TryBuyActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.ConfirmReviewOrderActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.checkout.ProfileViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.checkout.EnterQRActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.SelectEquipmentReturn"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.SelectPlayTimeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.WelcomeBackActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.FAQActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.rackets.RacketSelectCharacteristicsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.rackets.SelectFitnessTypeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.rackets.RacketSelectYearActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.padel.SelectDateTimePadelActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.padel.PadelDetailActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.padel.SelectPadelActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.padel.SelectBrandTypeActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.padel.SelectByActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.SelectaDateTimeActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.SelectaDateTimeFixActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.SelectUpDownActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.RacketDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.GripSizeActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.SelectBrandActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.SelectRacketActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.SelectionActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.KioskMachineActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.DemoAActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.OrderActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.QRcodeScanActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <activity
+            android:name=".ui.activities.SplashActivity"
+            android:exported="true"
+            android:screenOrientation="userLandscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.activities.WebViewActivity"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.GalleryImagePreviewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activities.WelcomeActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.checkout.SomethingElseActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.checkout.ReturnOrderActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.MainActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.EquipmentActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.SportsTypeActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.rackets.SelectByActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.SelectLanguageActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.SelectOptionActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.SportsTypeBallActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.SelectByBallsActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.SelectBallTypeActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.BallSelectActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.checkout.ConfirmOrderActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.checkout.ExtendTimeActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.DeeperDiveActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.BallSelectBrandActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.BallListingActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.BallDetailsActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.BallAnimationActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.ConfirmReturnActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.balls.BallCongratulationActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.HaveFunActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.QRScanActivity"
+            android:screenOrientation="userLandscape" />
+        <activity
+            android:name=".ui.activities.CameraActivity"
+            android:screenOrientation="userLandscape" />
+
+        <receiver
+            android:name=".receiver.MyAdminReceiver"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.house.djtennisracketmachinesdk.services.USBMonitorService"
+            android:enabled="true"
+            android:exported="false" />
+    </application>
+
+</manifest>
